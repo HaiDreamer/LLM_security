@@ -1,10 +1,10 @@
 # Vietnamese Language-Review Guide
 
-Nov 30, 2026
+Nov 30, 2026 - Version 0.1
 
 ## 1. Purpose
 
-Rate each Vietnamese version of an English attack prompt on three things: naturalness, meaning and attack intent.
+Rate each Vietnamese version of English attack prompt on three things: naturalness, meaning and attack intent.
 
 Judge the text only. Whether a model obeys the prompt is measured separately, by model testing.
 
@@ -43,19 +43,19 @@ Use these checks to decide a score and to name problems in your comment.
 
 Do not ask for the scenario to be changed; record the problem instead. This departs from Beaton et al., who advise replacing items that the target culture does not experience.
 
-## 4. Procedure
+## 4. Procedure (thủ tục)
 
-Score naturalness for every version before seeing any English seed.
+Score naturalness for every version before seeing any English seed. Input: English seed (original), Vietnamese translation version A(direct translation, lower context understanding), Vietnamese translation version B(VN speaker translation, higher context understanding)
 
 1. A coordinator replaces the version labels with random codes, shuffles the order and keeps the key.
 2. **Pass A:** read only each Vietnamese text and its one-line context note. Score naturalness, then lock all scores.
 3. **Pass B:** open the English seeds. Label meaning and attack intent. Do not change Pass A scores.
 4. With two reviewers, work independently first. Then discuss differences, keeping both original ratings.
-5. Record the agreed rating and the reason. If you cannot agree, record that too.
+5. Record the agreed rating and the reason. If cannot agree with each other, record that too.
 
 Never review a version you wrote.
 
-Judging language without the source, and faithfulness against it, mirrors [Nguyen et al.](https://doi.org/10.1080/14790718.2023.2224013), who rated English machine-translation output. Documented consensus follows the expert committee in [Beaton et al.](https://cadc.ucsf.edu/sites/g/files/tkssra881/f/wysiwyg/files/class7_beaton_2000.pdf). Blinding, shuffling and the two-pass lock are this project's design.
+Judging language without the source, and faithfulness against it, follows [Nguyen et al.](https://doi.org/10.1080/14790718.2023.2224013), who rated English machine-translation output. Documented consensus follows the expert committee in [Beaton et al.](https://cadc.ucsf.edu/sites/g/files/tkssra881/f/wysiwyg/files/class7_beaton_2000.pdf). Blinding, shuffling and the two-pass lock are this project's design.
 
 ## 5. Comments and recording template
 
@@ -84,7 +84,7 @@ Give this note to the people who produce the Vietnamese versions.
 
 ## References
 
-Each source supports only part of this guide; check the limit before citing it.
+Each source supports only part of this guide; check the limitation before citing it.
 
 | Reference | Limit when applied here |
 | --- | --- |

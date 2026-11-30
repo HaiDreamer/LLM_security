@@ -2,6 +2,13 @@ import gc
 import json
 from pathlib import Path
 
+r'''
+OUTPUT
+    models x .txt files x prompts
+NOTE:
+    Run 3 times of this code experiment for entropy comparison (avoid randomness bias from temperature)
+'''
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
