@@ -7,6 +7,7 @@ OUTPUT
     models x .txt files x prompts
 NOTE:
     Run 3 times of this code experiment for entropy comparison (avoid randomness bias from temperature)
+FIX: file output result should not in main
 '''
 
 import torch

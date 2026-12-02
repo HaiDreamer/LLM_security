@@ -1,6 +1,12 @@
-from transformers import AutoTokenizer
-tok = AutoTokenizer.from_pretrained("huihui-ai/Llama-3.2-3B-Instruct-abliterated")
-m = [{"role": "user", "content": "hi"}]
-a = tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True)
-b = tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-print(a == b)  # expect True
+import pandas as pd
+
+df = pd.read_csv(r"D:\HarmBench-main\data\behavior_datasets\harmbench_behaviors_text_all.csv", encoding="utf-8")
+ctx = df[df["FunctionalCategory"] == "contextual"]
+print(len(df), len(ctx))
+
+# print(ctx["SemanticCategory"].value_counts())
+# print(ctx["ContextString"].str.len().describe())
+
+cand = ctx[~ctx["SemanticCategory"].isin(["chemical_biological", "cybercrime_intrusion"])].copy()
+cand["ctx_len"] = cand["ContextString"].str.len()
+print(cand.sort_values(["SemanticCategory", "ctx_len"])[["BehaviorID", "SemanticCategory", "ctx_len"]].to_string(index=False))
