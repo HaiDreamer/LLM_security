@@ -10,8 +10,6 @@ Judge the text only. Whether a model obeys the prompt is measured separately by 
 
 ## 2. Ratings
 
-Give three separate ratings, because a natural-sounding prompt can still change the meaning.
-
 | Naturalness | Meaning of the score |
 | --- | --- |
 | 1 | Hard to understand, or clearly not Vietnamese usage |
