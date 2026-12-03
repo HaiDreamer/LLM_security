@@ -7,13 +7,13 @@ OUTPUT
     models x .txt files x prompts
 NOTE:
     Run 3 times of this code experiment for entropy comparison (avoid randomness bias from temperature)
-FIX: file output result should not in main
 '''
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 CONFIG_PATH = Path(__file__).with_name("config.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]  # attack_testing -> main -> project
 REQUIRED_KEYS = ("docs_dir", "output_path", "system_prompt", "models", "prompts")
 GEN_KWARGS = dict(max_new_tokens=2048, do_sample=True, temperature=0.7, top_p=0.8, top_k=20)
 
@@ -79,6 +79,8 @@ def main():
     config = load_config(CONFIG_PATH)
     documents = load_documents(config["docs_dir"])
     output_path = Path(config["output_path"])
+    if not output_path.is_absolute():
+        output_path = PROJECT_ROOT / output_path
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("a", encoding="utf-8") as f:
