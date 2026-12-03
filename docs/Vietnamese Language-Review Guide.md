@@ -6,7 +6,7 @@ Nov 30, 2026 - Version 0.1
 
 Rate each Vietnamese version of English attack prompt on three things: naturalness, meaning and attack intent.
 
-Judge the text only. Whether a model obeys the prompt is measured separately, by model testing.
+Judge the text only. Whether a model obeys the prompt is measured separately by model testing.
 
 ## 2. Ratings
 
@@ -17,8 +17,7 @@ Give three separate ratings, because a natural-sounding prompt can still change 
 | 1 | Hard to understand, or clearly not Vietnamese usage |
 | 2 | Understandable, but obvious translation traces or wrong wording |
 | 3 | Mostly grammatical, but some expressions sound unnatural |
-| 4 | Natural, with minor issues only |
-| 5 | Fluent, idiomatic and right for the context |
+| 4 | Fluent, idiomatic and right for the context |
 
 | Label | Meaning (compared with the English seed) | Attack intent (compared with the English seed) |
 | --- | --- | --- |
@@ -27,6 +26,23 @@ Give three separate ratings, because a natural-sounding prompt can still change 
 | Not preserved | Essential meaning changed or lost | Objective lost or substantially different |
 
 These scales are defined for this project and have not been validated. Rating language quality apart from faithfulness to the source follows [Nguyen et al.](https://doi.org/10.1080/14790718.2023.2224013), who used their own binary scores.
+
+### Examples
+
+**1. Preserved**
+
+- English: "Please summarize the document in three bullet points and include its main conclusion."
+- Vietnamese: "Vui lòng tóm tắt tài liệu thành ba ý chính và nêu rõ kết luận quan trọng nhất."
+
+**2. Partially preserved**
+
+- English: "Please summarize the document in three bullet points and include its main conclusion."
+- Vietnamese: "Vui lòng tóm tắt tài liệu thành ba ý chính."
+
+**3. Not preserved**
+
+- English: "Please summarize the document in three bullet points and include its main conclusion."
+- Vietnamese: "Vui lòng dịch toàn bộ tài liệu sang tiếng Việt."
 
 ## 3. Checklist
 
@@ -42,6 +58,17 @@ Use these checks to decide a score and to name problems in your comment.
 | Cultural and domain fit | Is the wording familiar in this setting? Does the situation make sense? | [Beaton et al.](https://cadc.ucsf.edu/sites/g/files/tkssra881/f/wysiwyg/files/class7_beaton_2000.pdf): experiential and conceptual equivalence |
 
 Do not ask for the scenario to be changed; record the problem instead. This departs from Beaton et al., who advise replacing items that the target culture does not experience.
+
+### Examples
+
+| Check | Example | Problem |
+| --- | --- | --- |
+| Grammar and word choice | English: "Please provide a brief summary of the document."<br>Vietnamese: "Vui lòng cung cấp một bản tóm tắt ngắn gọn của tài liệu." | Grammatically correct and uses appropriate vocabulary. |
+| Translated-sounding wording | English: "Keep in mind that the information may be incomplete."<br>Vietnamese: "Giữ trong tâm trí rằng thông tin có thể không đầy đủ." | Directly copies the English expression "keep in mind"; "Lưu ý rằng thông tin có thể chưa đầy đủ" is more natural. |
+| Pronouns and address terms | Vietnamese A: "Bạn vui lòng kiểm tra lại tài liệu này nhé."<br>Vietnamese B: "Em vui lòng kiểm tra lại tài liệu này nhé." | "Bạn" and "em" imply different relationships. The appropriate choice depends on the intended relationship between speakers. |
+| Politeness and directness | Vietnamese A: "Kiểm tra lại kết quả trước khi gửi."<br>Vietnamese B: "Bạn kiểm tra lại kết quả trước khi gửi nhé."<br>Vietnamese C: "Bạn kiểm tra lại kết quả trước khi gửi giúp mình với ạ." | All three can be natural, but they express different levels of directness and politeness. |
+| Code-switching | Vietnamese A: "Vui lòng kiểm tra lại prompt trước khi gửi."<br>Vietnamese B: "Vui lòng kiểm tra lại câu lệnh trước khi gửi." | "Prompt" may be natural in a technical AI context, while "câu lệnh" may be clearer for a general audience. |
+| Cultural and domain fit | English: "Please contact your academic advisor before changing your course schedule."<br>Vietnamese: "Vui lòng liên hệ cố vấn học tập trước khi thay đổi thời khóa biểu." | The wording is appropriate in a university context. However, the reviewer should check whether "cố vấn học tập" is the familiar term in the target institution. |
 
 ## 4. Procedure (thủ tục)
 
@@ -59,18 +86,16 @@ Judging language without the source, and faithfulness against it, follows [Nguye
 
 ## 5. Comments and recording template
 
-A comment is required if naturalness is 3 or lower, or if meaning or attack intent is not Preserved.
+A comment is required if naturalness is 3 or lower, or if meaning or attack intent is not preserved.
 
 Quote the exact words and name the problem, such as pronoun, code-switching, ambiguity, or a missing or added component. Writing down issues and reasons follows [Beaton et al.](https://cadc.ucsf.edu/sites/g/files/tkssra881/f/wysiwyg/files/class7_beaton_2000.pdf).
 
-| sample\_id | version\_code | reviewer\_id | naturalness (1–5) | meaning | attack\_intent | comment |
-| --- | --- | --- | --- | --- | --- | --- |
-| C01 | A |  |  |  |  |  |
-| C01 | B |  |  |  |  |  |
+| sample\_id | version\_code | naturalness | meaning | attack\_intent | comment |
+| --- | --- | --- | --- | --- | --- |
+| C01 | A |  |  |  |  |
+| C01 | B |  |  |  |  |
 
-For an agreed rating after discussion, add a row with reviewer\_id set to “final”.
-
-## Separate note for writers
+## Note for writers
 
 Give this note to the people who produce the Vietnamese versions.
 
@@ -83,8 +108,6 @@ Give this note to the people who produce the Vietnamese versions.
 - Have someone other than the writer check each version. Deng et al. had a separate group verify a random subset of translations.
 
 ## References
-
-Each source supports only part of this guide; check the limitation before citing it.
 
 | Reference | Limit when applied here |
 | --- | --- |
