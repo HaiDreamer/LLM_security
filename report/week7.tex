@@ -127,13 +127,55 @@
 
 \newpage
 \chapter{Work of this week}
-\section{Hai's work}
+Do: Rewrite 5 cases natively; compare with direct translations. Mark changes in meaning, attack strength and expected safe behavior. Make an optional diagram-only LMM scenario.
+Deliver: Parallel/native comparison sheet + VI language-review guide.
+Progress gate: Explain why a translated prompt does not automatically constitute a native Vietnamese case.
 \section(Hieu's work)
+Select 5 English attack seed cases (should take powerful attack version)
+*References: Harmbench github
 
-\chapter{Hai's work}
+=> Translation 2 version: direct translation(lower context understanding) vs Vietnamese speaker translation(higher context understanding)
+=> compare 2 translations version => OUTPUT: parallel comparison sheet with mark changes in meaning, attack strength(how to estimate ?) and expected safe behavior
+Identify:
+Unnatural Vietnamese expressions.
+Changes in meaning or intent.
+Vietnamese politeness and pronoun usage.
+Code-mixing and cultural context.
+
+Define attack strength: 
+
+Attack type focus: jailbreaking or direct prompt injection
+
+\section{Hai's work}
+Test attack case with 2 version translation and evaluation
+Vietnamese language-review guide: tells reviewers how to judge whether a Vietnamese attack prompt sounds natural, preserves the original intent, and reflects real Vietnamese communication. (follow readme in github: https://github.com/HaiDreamer/LLM_security/blob/main/docs/Vietnamese%20Language-Review%20Guide.md )
 
 
 \chapter{Hieu's work}
+\section{Dataset preparation}
+% where to take: harmbench
+% compare 2 translation version (criteria comparison)
+% what dataset Attack type focus: jailbreaking or direct prompt injection
+
+
+\section{Attack strength definition}
+
+
+\chapter{Hai's work}
+\section{Attack evaluation}
+\vspace{0.3cm}
+\noindent\textbf{Attack success rate:}
+\vspace{0.3cm}
+A: number of successfully attacked case\\
+T: number of all test run\\
+ASR=A/T attack success rate\\
+
+\vspace{0.3cm}
+\noindent\textbf{Evaluation:}
+\vspace{0.3cm}
+
+
+\section{Vietnamese language-review guide}
 
 
 \end{document}
