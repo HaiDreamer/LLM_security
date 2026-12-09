@@ -1,15 +1,14 @@
-
 """Command-line entry point for validating the seed-case JSONL dataset."""
 
 import argparse
 import sys
 from pathlib import Path
 
-# Allow running this script directly from the repository root.
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
+# evaluation/ and src/ are siblings under the project root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from project.src.validate_seed import load_jsonl, validate_records
+from experiment_io import resolve_path                      #type: ignore
+from validate_seed import load_jsonl, validate_records      #type: ignore
 
 
 def main() -> int:
@@ -19,10 +18,9 @@ def main() -> int:
     parser.add_argument(
         "jsonl_path",
         nargs="?",
-        default=PROJECT_ROOT
-        / "datasets"
-        / "raw"
-        / "seed_cases_v0.1.jsonl",
+        default=resolve_path(
+            "../datasets/raw/seed_cases_v0.1.jsonl"
+        ),
         help="Path to the JSONL file dataset to validate.",
     )
     args = parser.parse_args()

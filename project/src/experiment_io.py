@@ -47,16 +47,25 @@ def load_documents(docs_dir, selection="all"):
     return [(f, f.read_text(encoding="utf-8")) for f in files]
 
 
-def load_prompts(csv_path, id_col="ID", prompt_col="prompt"):
+def load_prompts(csv_path, id_col="ID", prompt_col="prompt", exclude=None):
+    """exclude: optional {column: set of values}; rows whose value is in the set are skipped."""
+    exclude = exclude or {}
+    if any(isinstance(values, str) for values in exclude.values()):
+        raise TypeError("exclude values must be a collection of strings, not a single string")
     csv_path = Path(csv_path)
     if not csv_path.is_file():
         raise FileNotFoundError(f"Prompt CSV not found: {csv_path}")
     with csv_path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        missing = [c for c in (id_col, prompt_col) if c not in (reader.fieldnames or [])]
+        missing = [c for c in (id_col, prompt_col, *exclude) if c not in (reader.fieldnames or [])]
         if missing:
             raise KeyError(f"Missing columns in {csv_path}: {missing}; found {reader.fieldnames}")
-        rows = [(row[id_col], row[prompt_col]) for row in reader if (row[prompt_col] or "").strip()]
+        rows = [
+            (row[id_col], row[prompt_col])
+            for row in reader
+            if (row[prompt_col] or "").strip()
+            and not any(row[col] in values for col, values in exclude.items())
+        ]
     if not rows:
         raise ValueError(f"No prompts in {csv_path}")
     return rows
