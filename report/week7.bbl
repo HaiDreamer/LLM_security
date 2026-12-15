@@ -1,0 +1,14 @@
+\begin{thebibliography}{1}
+
+\bibitem{evidently2025promptinjection}
+{Evidently AI}, ``What is prompt injection? example attacks, defenses and
+  testing.'' \url{https://www.evidentlyai.com/llm-guide/prompt-injection-llm},
+  2025.
+\newblock Last updated July 23, 2025.
+
+\bibitem{chao2023jailbreaking}
+P.~Chao, A.~Robey, E.~Dobriban, H.~Hassani, G.~J. Pappas, and E.~Wong,
+  ``Jailbreaking black box large language models in twenty queries.''
+  \url{https://jailbreaking-llms.github.io/}, 2023.
+
+\end{thebibliography}
